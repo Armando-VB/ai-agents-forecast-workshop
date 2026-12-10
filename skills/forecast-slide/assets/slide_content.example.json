@@ -1,0 +1,17 @@
+{
+  "headline": "[One sentence: the number and what it means for the business]",
+  "subtitle": "13-week net revenue forecast, 29 Aug - 27 Nov 2011",
+  "drivers": [
+    "[Driver 1, with a fact from the data]",
+    "[Driver 2, with a fact from the data]",
+    "[Driver 3, with a fact from the data]"
+  ],
+  "risks": [
+    "[What could make the actual fall outside the range]",
+    "[What we could not test]"
+  ],
+  "ask": "[The decision you want: e.g. plan stock for P50, contingency to P90]",
+  "method_note": "[One line: method and where the range comes from]",
+  "team": "[Team names]",
+  "currency": "£"
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sales forecast</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e5e7eb; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #1b1f24; }
+  .slide { width: 1280px; height: 720px; margin: 24px auto; background: #fff; padding: 44px 56px 28px;
+           display: grid; grid-template-columns: 1fr 380px; grid-template-rows: auto 1fr auto auto; gap: 14px 36px; }
+  h1 { grid-column: 1 / -1; margin: 0; font-size: 34px; line-height: 1.15; letter-spacing: -0.01em; }
+  h1 small { display: block; font-size: 17px; font-weight: 400; color: #6b7280; margin-top: 8px; }
+  .chart img { width: 100%; }
+  .side { display: flex; flex-direction: column; gap: 18px; }
+  .kpi { color: #1f6feb; font-size: 56px; font-weight: 700; line-height: 1; }
+  .kpi span { display: block; font-size: 16px; font-weight: 500; color: #6b7280; margin-top: 6px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #6b7280; margin: 0 0 6px; }
+  ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.45; }
+  .ask { grid-column: 1 / -1; font-size: 19px; font-weight: 600; border-left: 4px solid #1f6feb; padding: 6px 14px; }
+  footer { grid-column: 1 / -1; font-size: 11px; color: #6b7280; display: flex; justify-content: space-between; }
+  @media print { body { background: #fff; } .slide { margin: 0; } }
+</style>
+</head>
+<body>
+<section class="slide">
+  <h1>{{HEADLINE}}<small>{{SUBTITLE}}</small></h1>
+  <div class="chart"><img alt="Weekly net revenue, actuals and forecast with range" src="data:image/png;base64,{{CHART}}"></div>
+  <div class="side">
+    <div class="kpi">{{P50}}<span>likely range {{RANGE}}</span></div>
+    <div><h2>What drives it</h2><ul>{{DRIVERS}}</ul></div>
+    <div><h2>Risks</h2><ul>{{RISKS}}</ul></div>
+  </div>
+  <div class="ask">Recommendation: {{ASK}}</div>
+  <footer><span>{{METHOD}}</span><span>{{TEAM}}</span></footer>
+</section>
+</body>
+</html>
