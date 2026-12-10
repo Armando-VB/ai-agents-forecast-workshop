@@ -4,6 +4,15 @@ A 60-minute, hands-on workshop for MBA students. The class splits into teams, ea
 
 The idea: an AI model on its own is a capable generalist. Add **context** (what we are doing and the rules) and **skills** (tested, reusable procedures), and it becomes a teammate that does the work the way your organization wants it done. This repo provides both.
 
+## Join in 3 minutes: paste this into your agent
+Open your AI agent (Claude Code, Gemini CLI, Codex, Cursor, or any agent that can run code), replace `__` with your team letter, and paste:
+
+```text
+Join our class workshop. Clone https://github.com/Armando-VB/ai-agents-forecast-workshop (skip this if it is already open), install its requirements and read its agent instructions.
+
+I'm on Team __ (A to E). Read our team's brief, tell me in three lines what we deliver and by when, then run the first step and explain the result in plain English.
+```
+
 ## The challenge
 A UK online giftware retailer has sales data up to **28 August 2011**. Forecast its weekly net revenue for the next **13 weeks** (the run-up to the holiday peak), with a range, and pitch it on one slide. The real numbers are revealed at the end.
 
