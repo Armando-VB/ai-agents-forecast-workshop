@@ -12,8 +12,8 @@ Details: [challenge/CHALLENGE.md](challenge/CHALLENGE.md) · Teams and timeline:
 ## Quick start (5 minutes)
 1. **Get the repo**
    ```bash
-   git clone <REPO_URL>
-   cd <REPO_FOLDER>
+   git clone https://github.com/Armando-VB/ai-agents-forecast-workshop.git
+   cd ai-agents-forecast-workshop
    pip install -r requirements.txt
    ```
 2. **Open your AI agent in this folder** (examples):
@@ -29,7 +29,7 @@ The agent reads [AGENTS.md](AGENTS.md) (the shared context) and the skills in [s
 ### No local Python? Use Google Colab
 Open a new notebook at colab.research.google.com and run:
 ```python
-!git clone <REPO_URL> repo
+!git clone https://github.com/Armando-VB/ai-agents-forecast-workshop.git repo
 %cd repo
 !pip -q install -r requirements.txt
 !python skills/sales-data-profile/scripts/profile_sales.py

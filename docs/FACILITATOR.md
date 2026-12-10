@@ -1,7 +1,7 @@
 # Facilitator run sheet
 
 ## Before the session
-- [ ] Repo is public (or students have access). Put its URL in `README.md` (replace `<REPO_URL>`).
+- [ ] Repo is public (or students have access). URL: https://github.com/Armando-VB/ai-agents-forecast-workshop
 - [ ] Decide how teams share files:
   - **Simplest**: add students as collaborators (Settings > Collaborators) so they can push to `team_outputs/<team>/`.
   - **No write access**: students fork and open a pull request, or send files to you; you commit them.
