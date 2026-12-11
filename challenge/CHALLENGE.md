@@ -14,10 +14,17 @@ The leadership team must commit to stock, staffing and cash for the busiest part
 3. **A 3-minute pitch** of that slide.
 
 ## How it is scored (at the reveal)
-The real numbers for those 13 weeks are revealed at the end.
-- **Accuracy**: WAPE = total absolute weekly error / total actual revenue (lower is better).
-- **Honesty of the range**: share of weeks where the actual falls between your P10 and P90 (80% is ideal; 100% with a huge range is not a win).
-- **The slide**: clear message, every claim backed by the data, risks stated, a decision asked for.
+The real numbers for those 13 weeks are revealed at the end. The class **meets the challenge** if its final forecast passes all three tests:
+
+| Test | Met | Excellent |
+|---|---|---|
+| **Total**: 13-week P50 total vs the actual total | within ±10% | within ±5% |
+| **Accuracy**: WAPE = total absolute weekly error / total actual | 20% or less | 15% or less |
+| **Honest range**: weeks where the actual falls between P10 and P90 | at least 8 of 13, with an average range width (P90 - P10) / P50 of 70% or less | 9 to 12 of 13 |
+
+A range so wide that it always contains the answer does not pass: that is what the width limit is for.
+
+The slide is judged by the room: a clear message, every claim backed by the data, risks stated, a decision asked for.
 
 ## What makes this hard (and interesting)
 - The forecast window is the **seasonal peak**, which looks nothing like the summer you just observed.

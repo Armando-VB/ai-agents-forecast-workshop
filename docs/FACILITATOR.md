@@ -28,7 +28,7 @@
 ```bash
 python scripts/score.py instructor/answer_key.csv submissions/final_forecast.csv team_outputs/*/forecast.csv
 ```
-Prints WAPE, 13-week total error and P10-P90 coverage for each file. Show the actuals on the chart: re-render the final slide or plot `instructor/answer_key.csv` over it.
+Prints the 13-week total error, WAPE, weeks inside the P10-P90 range, range width and a verdict (NOT MET / MET / EXCELLENT) for each file, using the acceptance range in `challenge/CHALLENGE.md`. Show the actuals on the chart: re-render the final slide or plot `instructor/answer_key.csv` over it.
 
 ## Debrief questions
 - Where did the agent save you the most time? Where did you have to correct it?
