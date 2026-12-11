@@ -37,5 +37,5 @@ git add team_outputs/<team>
 git commit -m "Team <X>: handoff"
 git push -u origin team-<x>        # then `gh pr create ...` if no PR is open yet
 ```
-A PR that only touches your team folder is merged automatically within about a minute. To read other teams' handoffs, first run `git pull --no-rebase --no-edit upstream main`.
+A PR that only touches your team folder is merged by the instructor within a couple of minutes, usually automatically. To read other teams' handoffs, first run `git pull --no-rebase --no-edit upstream main`.
 No git? Fork on github.com, upload the files into your team folder in the fork, and open a pull request from the web page.

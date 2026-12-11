@@ -14,7 +14,7 @@ I'm on Team __ (A to E). Read our team's brief, tell me in three lines what we d
 ```
 
 ## How teams share work
-You cannot push to this repo directly. Fork it, work on a branch, change files **only in your team folder** `team_outputs/team-x/`, and open a pull request to `main` titled `Team X: ...`. PRs that touch only one team folder are merged within about a minute; then everyone runs `git pull upstream main` to see them. Your agent knows the exact steps (see "Sharing work" in [AGENTS.md](AGENTS.md)). No git? Fork on github.com, upload into your team folder in the fork, and open the pull request from the web.
+You cannot push to this repo directly. Fork it, work on a branch, change files **only in your team folder** `team_outputs/team-x/`, and open a pull request to `main` titled `Team X: ...`. PRs that touch only one team folder are merged within a couple of minutes; then everyone runs `git pull upstream main` to see them. Your agent knows the exact steps (see "Sharing work" in [AGENTS.md](AGENTS.md)). No git? Fork on github.com, upload into your team folder in the fork, and open the pull request from the web.
 
 ## The challenge
 A UK online giftware retailer has sales data up to **28 August 2011**. Forecast its weekly net revenue for the next **13 weeks** (the run-up to the holiday peak), with a range, and pitch it on one slide. The real numbers are revealed at the end.

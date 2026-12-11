@@ -2,9 +2,8 @@
 
 ## Before the session
 - [ ] Repo is public (or students have access). URL: https://github.com/Armando-VB/ai-agents-forecast-workshop
-- [ ] Sharing: students fork and open pull requests (they are not collaborators). The workflow `.github/workflows/auto-merge-team-outputs.yml` merges a PR within about a minute when every changed file sits inside one `team_outputs/team-a..e/` folder; anything else gets a comment and waits for you.
-  - Check Settings > Actions > General: Actions enabled, and "Workflow permissions" allows read and write. If fork runs wait for approval ("Approve and run" on the PR), approve them or relax "Fork pull request workflows from outside collaborators".
-  - Backup: merge from the PR page (Merge pull request) if the workflow does not fire.
+- [ ] Sharing: students fork and open pull requests (they are not collaborators). During class, merge every PR whose files all sit inside one `team_outputs/team-a..e/` folder (a Claude session polls and merges these every minute); review anything else by hand.
+  - A GitHub Action could do this, but GitHub blocks `pull_request_target` on public repos by default and fork runs from first-time contributors need approval, so it is not used here.
 - [ ] Build the answer key locally (never commit it; `instructor/` is git-ignored):
   ```bash
   python scripts/prepare_data.py online_retail_II.xlsx --with-key

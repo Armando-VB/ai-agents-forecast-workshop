@@ -1,6 +1,6 @@
 # Teams, roles and timeline
 
-Five teams, 3-6 people each, one AI agent per team (or per person, any vendor). Every team writes only in `team_outputs/<team>/` and shares it by pull request from its fork (see "Sharing work" in `AGENTS.md`); PRs limited to one team folder are merged within about a minute. Each team ends with a `HANDOFF.md` (see `skills/team-handoff`).
+Five teams, 3-6 people each, one AI agent per team (or per person, any vendor). Every team writes only in `team_outputs/<team>/` and shares it by pull request from its fork (see "Sharing work" in `AGENTS.md`); PRs limited to one team folder are merged within a couple of minutes. Each team ends with a `HANDOFF.md` (see `skills/team-handoff`).
 
 ## Timeline (60 min)
 | Time | What happens |

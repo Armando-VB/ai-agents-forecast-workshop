@@ -16,7 +16,7 @@ Forecast **weekly net revenue** of a UK online gift retailer for the **13 weeks 
 6. Keep the student in the loop: show the command you run and summarize the result in 2-3 plain-English sentences.
 
 ## Sharing work: fork and pull request (students cannot push here)
-Students are not collaborators on this repo. Each team shares its work through its **own fork** and a **pull request (PR)** to `Armando-VB/ai-agents-forecast-workshop`, branch `main`. A PR that changes only files inside one `team_outputs/<team>/` folder is merged automatically within about a minute. Anything else waits for the instructor.
+Students are not collaborators on this repo. Each team shares its work through its **own fork** and a **pull request (PR)** to `Armando-VB/ai-agents-forecast-workshop`, branch `main`. A PR that changes only files inside one `team_outputs/<team>/` folder is merged by the instructor within a couple of minutes, usually automatically. Anything else waits for the instructor.
 
 Do this for the student, showing each command. Replace `x` with the team letter in lowercase (`team-b`) and use the capital in titles (`Team B: ...`).
 
