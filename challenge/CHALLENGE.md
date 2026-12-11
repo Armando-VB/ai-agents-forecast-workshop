@@ -9,7 +9,7 @@ The leadership team must commit to stock, staffing and cash for the busiest part
 > **How much net revenue will we make in the 13 weeks from 29 August to 27 November 2011, week by week, and how sure are we?**
 
 ## What the class delivers (in 60 minutes)
-1. **One forecast**: `submissions/final_forecast.csv`, 13 weekly rows, columns `week_start,p10,p50,p90`.
+1. **One forecast**: `team_outputs/team-e/final_forecast.csv`, 13 weekly rows, columns `week_start,p10,p50,p90`.
 2. **One slide** that a CEO understands in 30 seconds: the number, the range, why, the risks, the recommendation.
 3. **A 3-minute pitch** of that slide.
 

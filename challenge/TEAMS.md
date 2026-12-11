@@ -1,15 +1,15 @@
 # Teams, roles and timeline
 
-Five teams, 3-6 people each, one AI agent per team (or per person, any vendor). Every team writes only in `team_outputs/<team>/`. Each team ends with a `HANDOFF.md` (see `skills/team-handoff`).
+Five teams, 3-6 people each, one AI agent per team (or per person, any vendor). Every team writes only in `team_outputs/<team>/` and shares it by pull request from its fork (see "Sharing work" in `AGENTS.md`); PRs limited to one team folder are merged within about a minute. Each team ends with a `HANDOFF.md` (see `skills/team-handoff`).
 
 ## Timeline (60 min)
 | Time | What happens |
 |---|---|
 | 0:00-0:08 | Briefing, form teams, clone the repo, open your agent in the repo folder |
 | 0:08-0:30 | Team work, round 1 |
-| **0:30** | **Checkpoint**: teams A-D push a first `HANDOFF.md`. Team E starts drafting the slide |
+| **0:30** | **Checkpoint**: teams A-D open a PR with a first `HANDOFF.md`. Team E starts drafting the slide |
 | 0:30-0:42 | Round 2: improve, cross-check other teams' numbers |
-| **0:42** | **Final handoffs**. Team E assembles the final forecast and slide |
+| **0:42** | **Final handoffs** (PRs). Team E pulls from upstream and assembles the final forecast and slide |
 | 0:42-0:50 | Team E rehearses; others review the slide for unsupported claims |
 | 0:50-1:00 | Pitch, reveal of the actuals, scoring, debrief |
 
@@ -38,7 +38,7 @@ Goal: an honest P10-P90 range and the risks behind it.
 ## Team E: Storytellers (the slide and the pitch)
 Goal: one slide and a 3-minute pitch for the CEO.
 - Before 0:30: draft the storyline and `slide_content.json` with placeholders (use the `forecast-slide` skill).
-- After 0:42: combine B and C (e.g. average), widen with D's range, write `submissions/final_forecast.csv`, render the slide into `slides/`.
+- After 0:42: combine B and C (e.g. average), widen with D's range, write `team_outputs/team-e/final_forecast.csv`, render the slide into `team_outputs/team-e/`.
 - Check every claim against a team's HANDOFF. Pick the presenter.
 
 ## If you finish early

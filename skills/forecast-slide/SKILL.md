@@ -19,11 +19,11 @@ description: Turn a final sales forecast and the teams' findings into one execut
 2. Render:
 ```bash
 python skills/forecast-slide/scripts/make_slide.py \
-  --forecast submissions/final_forecast.csv \
+  --forecast team_outputs/team-e/final_forecast.csv \
   --content team_outputs/team-e/slide_content.json \
-  --out slides/final_forecast_slide
+  --out team_outputs/team-e/final_forecast_slide
 ```
-3. Open `slides/final_forecast_slide.html` in a browser (print to PDF if needed) or `.pptx` in PowerPoint / Google Slides / Keynote.
+3. Open `team_outputs/team-e/final_forecast_slide.html` in a browser (print to PDF if needed) or `.pptx` in PowerPoint / Google Slides / Keynote.
 
 ## Writing rules
 - Plain business English, short lines. Drivers under ~12 words each.

@@ -2,9 +2,9 @@
 
 Usage (from the repo root):
     python skills/forecast-slide/scripts/make_slide.py \
-        --forecast submissions/final_forecast.csv \
+        --forecast team_outputs/team-e/final_forecast.csv \
         --content team_outputs/team-e/slide_content.json \
-        --out slides/final_forecast_slide
+        --out team_outputs/team-e/final_forecast_slide
 
 Writes <out>.html (open in a browser, print to PDF if needed), <out>.png (chart) and <out>.pptx.
 """
@@ -49,7 +49,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--forecast", required=True)
     ap.add_argument("--content", required=True)
-    ap.add_argument("--out", default="slides/final_forecast_slide")
+    ap.add_argument("--out", default="team_outputs/team-e/final_forecast_slide")
     a = ap.parse_args()
 
     fc = pd.read_csv(ROOT / a.forecast, parse_dates=["week_start"])

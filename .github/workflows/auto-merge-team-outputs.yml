@@ -1,0 +1,69 @@
+# Merges student pull requests that only change files inside ONE team folder
+# (team_outputs/team-a ... team-e). Anything else gets a comment and waits for the instructor.
+#
+# Safety: pull_request_target runs this file from main, never the PR's code.
+# There is no checkout and nothing from the PR is executed or put in a shell;
+# the script only reads the list of changed file paths through the GitHub API.
+name: Auto-merge team outputs
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: auto-merge-team-outputs
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const { owner, repo } = context.repo;
+            const files = await github.paginate(github.rest.pulls.listFiles,
+              { owner, repo, pull_number: pr.number, per_page: 100 });
+            const paths = files.flatMap(f => [f.filename, f.previous_filename].filter(Boolean));
+            const re = /^team_outputs\/(team-[a-e])\/.+$/;
+            const teams = new Set(paths.map(p => (p.match(re) || [])[1]));
+            const bad = paths.filter(p => !re.test(p));
+
+            const problem =
+              paths.length === 0 ? 'no files changed' :
+              bad.length ? `changes files outside a team folder: ${bad.slice(0, 10).join(', ')}` :
+              teams.size !== 1 ? `changes more than one team folder: ${[...teams].join(', ')}` :
+              files.length > 60 ? `changes too many files (${files.length})` : null;
+
+            if (problem) {
+              core.notice(`PR #${pr.number} not auto-merged: ${problem}`);
+              await github.rest.issues.createComment({ owner, repo, issue_number: pr.number,
+                body: `Not merged automatically: this PR ${problem}.\n\nOnly change files inside your own \`team_outputs/team-x/\` folder (see "Sharing work" in AGENTS.md). Fix the branch and push again, or wait for the instructor.` });
+              return;
+            }
+
+            // GitHub computes mergeability asynchronously; retry briefly.
+            for (let i = 0; i < 6; i++) {
+              try {
+                await github.rest.pulls.merge({ owner, repo, pull_number: pr.number,
+                  merge_method: 'merge', sha: pr.head.sha,
+                  commit_title: `Merge #${pr.number}: ${pr.title}`.slice(0, 200) });
+                core.notice(`Merged PR #${pr.number} (${[...teams][0]})`);
+                return;
+              } catch (e) {
+                core.info(`Merge attempt ${i + 1} failed: ${e.message}`);
+                if (e.status === 409) {   // head moved: a newer run handles it
+                  return;
+                }
+                await new Promise(r => setTimeout(r, 10000));
+              }
+            }
+            core.setFailed(`Could not merge PR #${pr.number}`);

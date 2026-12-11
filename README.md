@@ -8,10 +8,13 @@ The idea: an AI model on its own is a capable generalist. Add **context** (what 
 Open your AI agent (Claude Code, Gemini CLI, Codex, Cursor, or any agent that can run code), replace `__` with your team letter, and paste:
 
 ```text
-Join our class workshop. Clone https://github.com/Armando-VB/ai-agents-forecast-workshop (skip this if it is already open), install its requirements and read its agent instructions.
+Join our class workshop. Fork and clone https://github.com/Armando-VB/ai-agents-forecast-workshop (skip the clone if it is already open), install its requirements and read its agent instructions (AGENTS.md), including how we share work through pull requests.
 
-I'm on Team __ (A to E). Read our team's brief, tell me in three lines what we deliver and by when, then run the first step and explain the result in plain English.
+I'm on Team __ (A to E). Read our team's brief, tell me in three lines what we deliver and by when, then run the first step and explain the result in plain English. Only ever change files in our team folder.
 ```
+
+## How teams share work
+You cannot push to this repo directly. Fork it, work on a branch, change files **only in your team folder** `team_outputs/team-x/`, and open a pull request to `main` titled `Team X: ...`. PRs that touch only one team folder are merged within about a minute; then everyone runs `git pull upstream main` to see them. Your agent knows the exact steps (see "Sharing work" in [AGENTS.md](AGENTS.md)). No git? Fork on github.com, upload into your team folder in the fork, and open the pull request from the web.
 
 ## The challenge
 A UK online giftware retailer has sales data up to **28 August 2011**. Forecast its weekly net revenue for the next **13 weeks** (the run-up to the holiday peak), with a range, and pitch it on one slide. The real numbers are revealed at the end.
@@ -52,9 +55,7 @@ Then ask any chat assistant to help you with the next step, pasting `AGENTS.md` 
 | `challenge/` | The brief, team roles and timeline, submission template |
 | `data/` | Training data (to 28 Aug 2011) and data dictionary |
 | `skills/` | Reusable agent skills: `sales-data-profile`, `sales-forecast`, `forecast-slide`, `team-handoff` |
-| `team_outputs/<team>/` | Each team's working folder |
-| `submissions/` | The class's final forecast |
-| `slides/` | The final slide |
+| `team_outputs/<team>/` | Each team's working folder (Team E's also holds the final forecast and slide) |
 | `docs/FACILITATOR.md` | Run sheet for the instructor |
 
 ## Skills

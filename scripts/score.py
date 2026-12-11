@@ -1,7 +1,7 @@
 """Score forecast submissions against the actuals and say whether each met the challenge.
 
 Usage (instructor, at the reveal):
-    python scripts/score.py instructor/answer_key.csv submissions/final_forecast.csv team_outputs/*/forecast.csv
+    python scripts/score.py instructor/answer_key.csv team_outputs/team-e/final_forecast.csv team_outputs/*/forecast.csv
 
 Acceptance range (also in challenge/CHALLENGE.md)
     MET when all three hold:

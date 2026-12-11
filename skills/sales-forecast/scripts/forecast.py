@@ -110,7 +110,9 @@ def main() -> None:
     ap.add_argument("--target", default="net_revenue", help="column of data/weekly_sales.csv")
     ap.add_argument("--backtest-origin", action="append",
                     help="YYYY-MM-DD (a Sunday or Monday-week end). Default: 2011-02-27 and 2011-05-29")
-    ap.add_argument("--out", default="submissions/forecast.csv")
+    ap.add_argument("--out", default=None,
+                    help="where to save the forecast CSV, inside your team folder (team_outputs/<team>/...). "
+                         "Omit to only print the results")
     args = ap.parse_args()
 
     series = load(args.target)
@@ -128,14 +130,15 @@ def main() -> None:
     chosen = "ensemble" if args.method == "all" else args.method
     res = next(r for r in results if r["method"] == chosen)
     out = with_range(predict(series, chosen), res["pct_errors"])
-    dest = ROOT / args.out
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    out.to_csv(dest, index=False)
+    if args.out:
+        dest = ROOT / args.out
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        out.to_csv(dest, index=False)
     last_year = np.nansum(_last_year(series, pd.DatetimeIndex(pd.to_datetime(out.week_start))))
     print(f"\nForecast ({chosen}) for {out.week_start.iloc[0]} .. {out.week_start.iloc[-1]}:")
     print(f"  13-week total P50 = {out.p50.sum():,.0f}  (P10 {out.p10.sum():,.0f} / P90 {out.p90.sum():,.0f})")
     print(f"  same 13 weeks last year = {last_year:,.0f}  -> {out.p50.sum() / last_year - 1:+.1%} YoY")
-    print(f"  written to {dest.relative_to(ROOT)}")
+    print(f"  written to {dest.relative_to(ROOT)}" if args.out else "  not saved (add --out team_outputs/<team>/forecast.csv)")
     print("Note: the backtests cover Mar-Aug 2011, not a holiday peak; the data does not go back far enough "
           "to backtest a peak season. Say so when you present the range.")
 

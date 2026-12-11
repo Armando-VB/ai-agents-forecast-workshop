@@ -31,10 +31,11 @@ Write `team_outputs/<team>/HANDOFF.md` with exactly these sections. Keep it unde
 Read `team_outputs/*/HANDOFF.md`. Use their numbers as given, cite the team, and flag any number that conflicts with another team's instead of silently picking one.
 
 ## Sharing
-Commit and push only your own folder:
+Share through a pull request from your fork, as described in `AGENTS.md` ("Sharing work"):
 ```bash
 git add team_outputs/<team>
 git commit -m "Team <X>: handoff"
-git pull --rebase && git push
+git push -u origin team-<x>        # then `gh pr create ...` if no PR is open yet
 ```
-No git? Upload the files through the GitHub web page (Add file > Upload files) into your team folder, or send them to the instructor.
+A PR that only touches your team folder is merged automatically within about a minute. To read other teams' handoffs, first run `git pull --no-rebase --no-edit upstream main`.
+No git? Fork on github.com, upload the files into your team folder in the fork, and open a pull request from the web page.
